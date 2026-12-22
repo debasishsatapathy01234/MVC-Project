@@ -1,7 +1,6 @@
 package com.emp.Servlet;
 
 import java.io.IOException;
-import java.io.PrintWriter;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -28,22 +27,17 @@ public class addempServlet extends HttpServlet
 
         int rowCount=new addEmpDao().insertData(bean);
 
-        res.setContentType("text/html");
-        PrintWriter pw=res.getWriter();
-
         if(rowCount==1)
         {
-            pw.println("<h2>Employee data inserted successfully</h2>");
-            IO.println("Data Inserted Successfully.");
-        }
-        else if(rowCount==0)
-        {
-        	throw new RuntimeException("Data Not Inserted...");
+            req.setAttribute("msg", "DATA INSERTED SUCCESSFULLY");
+            System.out.println("Data Inserted Successfully.");
         }
         else
         {
-            pw.println("<h2>Insertion failed</h2>");
+            req.setAttribute("msg", "DATA NOT INSERTED");
+            System.out.println("Data Not Inserted...");
         }
-        pw.println("<a href='index.html'>Home</a>");
+
+        req.getRequestDispatcher("AddEmp.jsp").forward(req, res);
     }
 }
