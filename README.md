@@ -2,7 +2,7 @@
 
 A Java web application to add and view employee details, built with HTML, JSP, Servlets and JDBC using the MVC pattern.
 
-
+![Architecture diagram](MVCproject.png)
 
 ## Features
 
